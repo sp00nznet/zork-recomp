@@ -37,8 +37,8 @@ With great effort, you open the window far enough to allow entry.
 Kitchen
 You are in the kitchen of the white house. A table seems to have been used
 recently for the preparation of food. A passage leads to the west and a dark
-staircase can be seen leading upward. A dark chimney leads down and to the east
-is a small window which is open.
+staircase can be seen leading upward. A dark chimney leads down and to the
+east is a small window which is open.
 On the table is an elongated brown sack, smelling of hot peppers.
 A bottle is sitting on the table.
 The glass bottle contains:
@@ -47,8 +47,8 @@ The glass bottle contains:
 >west
 Living Room
 You are in the living room. There is a doorway to the east, a wooden door with
-strange gothic lettering to the west, which appears to be nailed shut, a trophy
-case, and a large oriental rug in the center of the room.
+strange gothic lettering to the west, which appears to be nailed shut, a
+trophy case, and a large oriental rug in the center of the room.
 Above the trophy case hangs an elvish sword of great antiquity.
 A battery-powered brass lantern is on the trophy case.
 
@@ -70,15 +70,15 @@ The brass lantern is now on.
 The trap door crashes shut, and you hear someone barring it.
 
 Cellar
-You are in a dark and damp cellar with a narrow passageway leading north, and a
-crawlway to the south. On the west is the bottom of a steep metal ramp which is
-unclimbable.
+You are in a dark and damp cellar with a narrow passageway leading north, and
+a crawlway to the south. On the west is the bottom of a steep metal ramp which
+is unclimbable.
 
 >look
 Cellar
-You are in a dark and damp cellar with a narrow passageway leading north, and a
-crawlway to the south. On the west is the bottom of a steep metal ramp which is
-unclimbable.
+You are in a dark and damp cellar with a narrow passageway leading north, and
+a crawlway to the south. On the west is the bottom of a steep metal ramp which
+is unclimbable.
 
 >inventory
 You are carrying:

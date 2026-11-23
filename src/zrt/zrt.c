@@ -33,7 +33,7 @@ static uint32_t zsavepc;
 static jmp_buf zjmp;
 
 static FILE *script_in, *transcript, *scr;
-static int tty_out, width = 80;
+static int tty_out, width = 79;   /* M2 breaks lines at 78 characters */
 static const char *story_path;
 
 static void fatal(const char *fmt, unsigned a)
@@ -381,7 +381,7 @@ static int read_line(char *buf, int max)
             goto got;
         }
     }
-    if (!script_in && !fgets(buf, max, stdin)) exit(0);
+    if (!script_in && !fgets(buf, max, stdin)) zquit();
     buf[strcspn(buf, "\r\n")] = 0;
     if (!tty_out) { fputs(buf, stdout); fputs("\n", stdout); }
 got:
@@ -632,6 +632,7 @@ void zrestart(void)
 void zquit(void)
 {
     flush_line(llen > 0);
+    if (tty_out) printf("[r");
     fflush(stdout);
     if (transcript) fclose(transcript);
     exit(0);
@@ -642,7 +643,7 @@ int main(int argc, char **argv)
     const char *game = "game/zork1", *tr = NULL, *sc = NULL;
     char path[600];
     FILE *f;
-    int i, r;
+    int i, r, rows = 25;
     for (i = 1; i < argc; i++) {
         if (!strcmp(argv[i], "--game") && i + 1 < argc) game = argv[++i];
         else if (!strcmp(argv[i], "--story") && i + 1 < argc) story_path = argv[++i];
