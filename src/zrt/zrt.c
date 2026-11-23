@@ -10,6 +10,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <time.h>
 #ifdef _WIN32
 #include <io.h>
 #include <windows.h>
@@ -343,13 +344,19 @@ void zstatus(void)
     memcpy(line, save, save_len);
     llen = save_len;
     mem_depth = save_depth;
-    if (RB(1) & 2)
-        snprintf(right, sizeof right, "Time: %d:%02d %s", (g1 + 11) % 12 + 1, g2,
-                 g1 >= 12 ? "pm" : "am");
-    else
-        snprintf(right, sizeof right, "Score: %d  Moves: %d", (int16_t)g1, g2);
-    printf("\0337\033[1;1H\033[7m %-*s%s \033[0m\0338", width - 2 - (int)strlen(right),
-           room, right);
+    {   /* M2's layout: " room", Score at column 50, Moves at column 67 */
+        char bar[81];
+        memset(bar, ' ', 80);
+        bar[80] = 0;
+        memcpy(bar + 1, room, strlen(room) < 47 ? strlen(room) : 47);
+        if (RB(1) & 2)
+            snprintf(right, sizeof right, "Time: %d:%02d %s", (g1 + 11) % 12 + 1, g2,
+                     g1 >= 12 ? "pm" : "am");
+        else
+            snprintf(right, sizeof right, "Score: %-10dMoves: %d", (int16_t)g1, g2);
+        memcpy(bar + 49, right, strlen(right));
+        printf("7[1;1H[7m%s[0m8", bar);
+    }
     fflush(stdout);
     status_rows = 1;
 }
@@ -463,20 +470,22 @@ void zsread(zw text, zw parse)
     zstoreb((zw)(parse + 1), (uint8_t)words);
 }
 
-/* --- random ---------------------------------------------------------------- */
-static uint32_t rng = 1;
-static int rng_pred, rng_count;
+/* --- random ----------------------------------------------------------------
+ * The same generator as Infocom's IBM PC interpreter (M2), seeded the way it
+ * is: s0 = hours:minutes, s1 = seconds:hundredths. Headless runs use the
+ * fixed clock 12:00:00.00, as the lifted M2 build does, so both match. */
+static zw s0 = 0x0C00, s1 = 0;
 zw zrandom(int16_t n)
 {
-    if (n <= 0) {                         /* reseed: predictable for n < 0 */
-        rng = n ? (uint32_t)-n : 1;
-        rng_pred = n < -1000 ? 0 : -n, rng_count = 0;
-        rng_pred = n < 0 && -n < 1000 ? -n : 0;
+    zw a = s0, b = s1, r = (zw)(n & 0xFF);
+    if (n <= 0) {                         /* reseed (Standard 1.1 2.4) */
+        s0 = (zw)-n, s1 = 0;
         return 0;
     }
-    if (rng_pred) return (zw)(rng_count++ % rng_pred % n + 1);
-    rng = rng * 1103515245u + 12345u;
-    return (zw)((rng >> 16 & 0x7FFF) % n + 1);
+    if (!r) fatal("random(%u): M2 divides by the low byte", n);
+    s1 = a;
+    s0 = (zw)(a ^ ((b >> 1) | ((a & 1) << 15)));
+    return (zw)((s0 & 0xEFFF) % r + 1);
 }
 
 int zverify(void)
@@ -643,14 +652,14 @@ int main(int argc, char **argv)
     const char *game = "game/zork1", *tr = NULL, *sc = NULL;
     char path[600];
     FILE *f;
-    int i, r, rows = 25;
+    int i, r, rows = 25, seeded = 0;
     for (i = 1; i < argc; i++) {
         if (!strcmp(argv[i], "--game") && i + 1 < argc) game = argv[++i];
         else if (!strcmp(argv[i], "--story") && i + 1 < argc) story_path = argv[++i];
         else if (!strcmp(argv[i], "--script") && i + 1 < argc) sc = argv[++i];
         else if (!strcmp(argv[i], "--transcript") && i + 1 < argc) tr = argv[++i];
         else if (!strcmp(argv[i], "--width") && i + 1 < argc) width = atoi(argv[++i]);
-        else if (!strcmp(argv[i], "--seed") && i + 1 < argc) rng = (uint32_t)atol(argv[++i]);
+        else if (!strcmp(argv[i], "--seed") && i + 1 < argc) s0 = (zw)strtoul(argv[++i], NULL, 0), seeded = 1;
         else {
             fprintf(stderr, "usage: %s [--game DIR | --story FILE] [--script FILE] "
                             "[--transcript FILE] [--seed N]\n", argv[0]);
@@ -676,6 +685,11 @@ int main(int argc, char **argv)
     if (sc && !(script_in = fopen(sc, "r"))) { fprintf(stderr, "zrt: can't open %s\n", sc); return 1; }
     if (tr && !(transcript = fopen(tr, "w"))) { fprintf(stderr, "zrt: can't write %s\n", tr); return 1; }
     tty_out = !sc && isatty(fileno(stdout));
+    if (!sc && !seeded) {                 /* live play: seed from the clock like M2 */
+        time_t t = time(NULL);
+        struct tm *tm = localtime(&t);
+        s0 = (zw)(tm->tm_hour << 8 | tm->tm_min), s1 = (zw)(tm->tm_sec << 8);
+    }
 #ifdef _WIN32
     if (tty_out) {
         HANDLE h = GetStdHandle(STD_OUTPUT_HANDLE);

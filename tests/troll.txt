@@ -1,0 +1,34 @@
+open mailbox
+read leaflet
+south
+east
+open window
+enter house
+west
+take lamp
+take sword
+move rug
+open trap door
+turn on lamp
+down
+north
+kill troll with sword
+kill troll with sword
+kill troll with sword
+kill troll with sword
+kill troll with sword
+kill troll with sword
+kill troll with sword
+kill troll with sword
+diagnose
+score
+west
+east
+south
+west
+up
+take bag
+wait
+wait
+wait
+inventory

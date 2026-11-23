@@ -58,3 +58,7 @@ holds the next frame's return pc (or the save).
 - V3 only. `split_window`/`set_window` are no-ops (Seastalker's sonar would
   need them); sound effects are ignored.
 - Upper-window and timed input (V4+) are not there.
+
+## Layout
+
+`tools/zrecomp` + `src/zrt` are the toolkit (part A), `tools/liftcom.py` + `src/dos` part B. zrecomp is meant to move into its own repo (`zrecomp`, like swfrecomp) once a second story uses it.
