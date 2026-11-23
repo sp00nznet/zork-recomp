@@ -1,0 +1,6 @@
+game/
+build/
+work/
+*.sav
+*.qzl
+__pycache__/
