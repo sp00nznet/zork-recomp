@@ -4,3 +4,4 @@ work/
 *.sav
 *.qzl
 __pycache__/
+build-*/
