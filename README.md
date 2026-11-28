@@ -6,7 +6,7 @@ Static recompilation of **Zork I: The Great Underground Empire** (Infocom,
 - **A — the game.** `zrecomp` lifts every Z-code routine in the story file
   (`ZORK1.DAT`, Z-machine version 3) to a C function at build time. There is no
   Z-machine interpreter at run time: a branch is a `goto`, a call is a C call,
-  and a small runtime owns the object table, text, the tokeniser, the status
+  and a small runtime owns the object table, text, the tokenizer, the status
   line, save/restore (Quetzal) and random numbers.
 - **B — Infocom's own interpreter.** The *IBM/MS-DOS 2.0 Interpreter Version
   M2* that shipped with the game (`ZORK1.COM`, 11 KB of 8086 code) lifted to C
@@ -15,6 +15,11 @@ Static recompilation of **Zork I: The Great Underground Empire** (Infocom,
   in 1984.
 
 For the same input and seed the two print the same transcript, byte for byte.
+
+Built on the [pcrecomp](https://github.com/sp00nznet/pcrecomp) toolchain
+(part B: its `decode16`/`lift16` 16-bit lifter, branch `zork`) and on
+zrecomp, this repository's own Z-code lifter (part A), and following
+pcrecomp's house style.
 
 ```
 $ zork_z --game game/zork1
@@ -89,8 +94,8 @@ You are carrying:
 ## Getting Started
 
 You need **your own copy** of Zork I: the folder holding `ZORK1.COM` and
-`DATA/ZORK1.DAT`. Nothing from the game is in this repository; both builds
-are made on your machine from your copy.
+`DATA/ZORK1.DAT`. Nothing from the game is in this repository or downloaded
+for you; both builds are made on your machine from your copy.
 
 1. Put the game in `game/zork1/` (gitignored), so that
    `game/zork1/data/zork1.dat` and `game/zork1/_zork1.com` exist. This is the
@@ -114,6 +119,10 @@ way M2 is; scripted runs of both use the clock 12:00:00.00.
 
 ## Status
 
+**No release yet; playable.** Both builds play interactively, with save and
+restore, and the scripted runs (`tests/opening.txt` and `tests/troll.txt`)
+give byte-identical transcripts from A and B.
+
 | | A: story → C (zrecomp) | B: Infocom M2 interpreter → C (pcrecomp) |
 |---|---|---|
 | Lifted | 431 routines + main, 6,745 instructions | 121 functions of 8086 code |
@@ -122,29 +131,26 @@ way M2 is; scripted runs of both use the clock 12:00:00.00.
 | Interactive play | yes, status line on row 1 | yes, full 80x25 screen |
 | Save / restore | Quetzal, resumes inside the lifted frames | the interpreter's own format |
 
-## How zrecomp works
+zrecomp handles Z-machine version 3, which covers most of Infocom's catalog:
+the Zork trilogy, Planetfall, Enchanter, Sorcerer, Starcross, Deadline,
+Witness, Suspended, The Hitchhiker's Guide to the Galaxy and the rest of the
+1980–85 games, and Inform games compiled for V3; Zork I is the one story
+lifted with it so far. Versions 1–2 (the earliest Zork I releases), 4–5 (A
+Mind Forever Voyaging, Trinity, Border Zone, Beyond Zork) and 6 (Zork Zero,
+Shogun, Journey, Arthur, which need graphics) are not handled; 7–8 are
+Inform-only. [ROADMAP.md](ROADMAP.md) has what comes next.
 
-[docs/zrecomp.md](docs/zrecomp.md). In short: routines are found from the
-initial PC by following constant calls, then by sweeping forward from the end
-of each known routine, which picks up the action routines that are only
-reached through object properties. Every local, the evaluation stack and the
-call frames live in runtime arrays, so a C function is only control flow; each
-takes a `resume` pc, and a restore re-enters the frames one by one down to the
-save instruction.
+## Documentation
 
-zrecomp is written from Graham Nelson's *Z-Machine Standards Document 1.1* and
-the Quetzal 1.4 specification; no interpreter's code is used.
-
-## Other games
-
-zrecomp handles version 3, which covers most of Infocom's catalogue: the
-Zork trilogy, Planetfall, Enchanter, Sorcerer, Starcross, Deadline, Witness,
-Suspended, The Hitchhiker's Guide to the Galaxy and the rest of the 1980–85
-games, and Inform games compiled for V3. Versions 1–2 (the earliest Zork I
-releases) and 4–5 (A Mind Forever Voyaging, Trinity, Border Zone, Beyond Zork)
-are small additions to the decoder and runtime; 6 (Zork Zero, Shogun, Journey,
-Arthur) needs graphics; 7–8 are Inform-only.
+- [docs/zrecomp.md](docs/zrecomp.md): how zrecomp works: finding routines (constant calls, then a forward sweep for the ones reached only through object properties), the emitted C, save and restore, gaps
+- [docs/dos.md](docs/dos.md): part B: lifting M2 with pcrecomp, the console DOS it runs on, what A copies from M2 so the transcripts match
+- [ROADMAP.md](ROADMAP.md), [CHANGELOG.md](CHANGELOG.md)
 
 ## License
 
-[MIT](LICENSE). Zork I is © Infocom / Activision; not included.
+MIT for this repository's own code ([LICENSE](LICENSE)). Zork I is ©
+Infocom / Activision; none of its files, and nothing generated from them, is
+in this repository, beyond the sample transcripts (above and in
+`tests/golden/`), which are the game's printed output, like a screenshot.
+zrecomp is written from Graham Nelson's *Z-Machine Standards Document 1.1*
+and the Quetzal 1.4 specification; no interpreter's code is used.
