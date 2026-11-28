@@ -1,0 +1,17 @@
+# The installer for this commit (recomp-launcher with launcher/launcher.json).
+# The game itself is never in it: the installer builds from the player's own
+# copy. A private repo: run by hand only (REPO_RULES section 8).
+name: installer
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  installer:
+    uses: sp00nznet/recomp-launcher/.github/workflows/installer.yml@main
+    with:
+      name: Zork-Recomp-Installer
+      platforms: windows

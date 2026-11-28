@@ -5,3 +5,7 @@ work/
 *.qzl
 __pycache__/
 build-*/
+
+# Made by Setup.cmd
+Zork I (*).cmd
+setup.log

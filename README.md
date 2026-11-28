@@ -97,19 +97,44 @@ You need **your own copy** of Zork I: the folder holding `ZORK1.COM` and
 `DATA/ZORK1.DAT`. Nothing from the game is in this repository or downloaded
 for you; both builds are made on your machine from your copy.
 
+### The installer
+
+Not offered yet. The installer (recomp-launcher) downloads this repository
+from GitHub as it builds, so it needs the repository to be public;
+`launcher/launcher.json` and the **installer** workflow (run by hand) are
+ready for then. Until then, use the setup script.
+
+### The setup script
+
+1. Download this repository and unzip it anywhere.
+2. Double-click **`Setup.cmd`** (`Setup.cmd -GameDir <your Zork I folder>`
+   names the folder; `-Yes` answers yes to everything).
+3. Play with **`Zork I (recomp)`** (A) or **`Zork I (DOS interpreter,
+   recomp)`** (B) in that folder.
+
+The script asks before installing anything (Python 3.10+, the Visual Studio
+2022 C++ tools), fetches pcrecomp beside this folder if it is missing, copies
+your Zork I into `game\zork1\`, builds both, plays `tests\opening.txt` on both
+and checks that the transcripts are the same, and makes the shortcuts. A rerun
+skips finished steps; if it stops, it says why in one sentence, and the
+details are in `setup.log`.
+
+### Step by step
+
 1. Put the game in `game/zork1/` (gitignored), so that
    `game/zork1/data/zork1.dat` and `game/zork1/_zork1.com` exist. This is the
    release 88 / serial 840726 story; zrecomp lifts any V3 story, but the
    build checks it was given the one it was lifted from.
 2. Build (Visual Studio 2022 and Python 3; part B also needs a
-   [pcrecomp](https://github.com/sp00nznet/pcrecomp) checkout, see
-   [docs/dos.md](docs/dos.md)):
+   [pcrecomp](https://github.com/sp00nznet/pcrecomp) checkout, here
+   `../pcrecomp`, see [docs/dos.md](docs/dos.md)):
 
    ```
-   cmake -S . -B build
+   cmake -S . -B build -DPCRECOMP_HOME=../pcrecomp
    cmake --build build --config Release
    ```
-3. Play: `build/Release/zork_z.exe` (A) or `build/Release/zork_dos.exe` (B).
+3. Play: `build/Release/zork_z.exe --game game/zork1` (A) or
+   `build/Release/zork_dos.exe --game game/zork1` (B).
 
 Both take `--game DIR`, `--script FILE` (one command per line, else the
 keyboard), and `--transcript FILE`. `tests/run.sh` plays

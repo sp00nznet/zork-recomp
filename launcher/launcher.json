@@ -1,0 +1,33 @@
+{
+  "title": "Zork I",
+  "repo": "sp00nznet/zork-recomp",
+  "accent": "#6b8e23",
+  "note": {
+    "windows": "Point it at your Zork I folder: the one holding _zork1.com and data\\zork1.dat. The build takes a few minutes. Python and the Visual Studio Build Tools are installed if they are missing; the Build Tools are about 3 GB and add 15 to 30 minutes, and Windows asks for permission once."
+  },
+  "game": {
+    "name": "Zork I (Infocom, release 88)",
+    "files": [
+      "_zork1.com",
+      "data/zork1.dat"
+    ]
+  },
+  "sources": [
+    {
+      "repo": "sp00nznet/pcrecomp",
+      "ref": "main",
+      "dir": "pcrecomp"
+    }
+  ],
+  "setup": {
+    "windows": [
+      "cmd",
+      "/c",
+      "Setup.cmd",
+      "-Yes",
+      "-GameDir",
+      "{game}"
+    ]
+  },
+  "play": "Zork I (*).cmd"
+}
