@@ -17,7 +17,7 @@ Static recompilation of **Zork I: The Great Underground Empire** (Infocom,
 For the same input and seed the two print the same transcript, byte for byte.
 
 Built on the [pcrecomp](https://github.com/sp00nznet/pcrecomp) toolchain
-(part B: its `decode16`/`lift16` 16-bit lifter, branch `zork`) and on
+(part B: its `decode16`/`lift16` 16-bit lifter, on main) and on
 zrecomp, this repository's own Z-code lifter (part A), and following
 pcrecomp's house style.
 

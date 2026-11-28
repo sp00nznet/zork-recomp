@@ -1,6 +1,6 @@
 # --- Part B: Infocom's IBM PC interpreter (M2), lifted by tools/liftcom.py ---
 set(ZORK_COM "${CMAKE_SOURCE_DIR}/game/zork1/_zork1.com" CACHE FILEPATH "Your Infocom DOS interpreter (.COM)")
-set(PCRECOMP_HOME "${CMAKE_SOURCE_DIR}/../pcrecomp-zork" CACHE PATH "pcrecomp checkout (branch zork)")
+set(PCRECOMP_HOME "${CMAKE_SOURCE_DIR}/../pcrecomp" CACHE PATH "pcrecomp checkout")
 set(DOSGEN "${CMAKE_SOURCE_DIR}/work/dos/gen/interp.c")
 add_custom_command(OUTPUT ${DOSGEN}
     COMMAND ${CMAKE_COMMAND} -E env PCRECOMP_HOME=${PCRECOMP_HOME}

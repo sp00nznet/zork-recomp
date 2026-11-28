@@ -6,14 +6,14 @@ A .COM is one 64 KB segment: CS=DS=ES=SS=PSP, image at PSP:0100. Functions
 are found by walking from 0100 (calls, jumps, branches) plus the code
 pointers stored in the interpreter's opcode tables (found by scanning for
 words that land on instructions the walk already reached as call targets'
-neighbours -- see code_pointers). PCRECOMP_HOME or ../pcrecomp-zork.
+neighbours -- see code_pointers). PCRECOMP_HOME or ../pcrecomp.
 """
 import os
 import struct
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-PCR = os.environ.get('PCRECOMP_HOME') or os.path.join(os.path.dirname(ROOT), 'pcrecomp-zork')
+PCR = os.environ.get('PCRECOMP_HOME') or os.path.join(os.path.dirname(ROOT), 'pcrecomp')
 for sub in ('disasm', 'lift'):
     sys.path.insert(0, os.path.join(PCR, 'tools', sub))
 import decode16                     # noqa: E402

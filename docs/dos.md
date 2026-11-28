@@ -2,7 +2,7 @@
 
 `_zork1.com` (11,402 bytes) is Infocom's *IBM/MS-DOS 2.0 Interpreter Version
 M2*. `tools/liftcom.py` lifts it with pcrecomp's `decode16`/`lift16` (from
-`PCRECOMP_HOME`, default `../pcrecomp-zork`, branch `zork`) into 121 C
+`PCRECOMP_HOME`, default `../pcrecomp`, on main) into 121 C
 functions in `work/dos/gen/` (never committed). The original is never run,
 natively or in DOSBox.
 
