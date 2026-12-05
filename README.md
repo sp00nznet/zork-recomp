@@ -144,7 +144,7 @@ way M2 is; scripted runs of both use the clock 12:00:00.00.
 
 ## Status
 
-**No release yet; playable.** Both builds play interactively, with save and
+**v0.1.0, playable.** Both builds play interactively, with save and
 restore, and the scripted runs (`tests/opening.txt` and `tests/troll.txt`)
 give byte-identical transcripts from A and B.
 
