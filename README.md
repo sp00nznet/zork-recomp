@@ -99,10 +99,10 @@ for you; both builds are made on your machine from your copy.
 
 ### The installer
 
-Not offered yet. The installer (recomp-launcher) downloads this repository
-from GitHub as it builds, so it needs the repository to be public;
-`launcher/launcher.json` and the **installer** workflow (run by hand) are
-ready for then. Until then, use the setup script.
+Download the installer for your system from the
+[latest release](https://github.com/sp00nznet/zork-recomp/releases/latest) and run
+it. It finds your copy (or asks for the folder), downloads this repository and
+builds it with the setup script below, so the result is the same.
 
 ### The setup script
 

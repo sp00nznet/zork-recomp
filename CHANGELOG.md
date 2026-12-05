@@ -6,14 +6,15 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-12-04
+
 ### Added
 - `Setup.cmd` (`tools/setup.ps1`): from a download to both builds in one
   double-click. It checks the tools and asks before installing any, copies
   your Zork I into `game\zork1\`, builds A and B, plays `tests\opening.txt` on
   both and compares the transcripts, and leaves a shortcut to each.
 - `launcher/launcher.json` and a hand-run installer workflow for
-  recomp-launcher (a private repo: `workflow_dispatch` only, REPO_RULES
-  section 8).
+  recomp-launcher (it builds on pushes and `v*` tags, and a tag's release carries the installers).
 - Part A: zrecomp lifts Zork I's Z-code (release 88 / serial 840726, V3) to
   C, with a V3 runtime (`src/zrt`): objects, text, the tokenizer, the status
   line, Quetzal save and restore.
